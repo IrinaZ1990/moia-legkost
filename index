@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя лёгкость</title>
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #393b35;
+  --muted: #888b80;
+  --green: #82977b;
+  --light: #e9eee5;
+  --border: #e9e9e2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-size: 23px; font-weight: 700; color: #647d60; }
+header small { color: var(--muted); }
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 75px);
+}
+nav {
+  padding: 25px 15px;
+  background: white;
+  border-right: 1px solid var(--border);
+}
+nav button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 7px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+nav button.active, nav button:hover {
+  background: var(--light);
+  color: #536d50;
+}
+main { padding: 35px; max-width: 1200px; width: 100%; }
+h1 { font-size: 29px; font-weight: 500; margin: 0 0 10px; }
+.subtitle { color: var(--muted); margin-bottom: 28px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+.card-label { color: var(--muted); font-size: 13px; }
+.card-value { font-size: 27px; margin-top: 12px; font-weight: 600; }
+.card-note { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.section { display: none; }
+.section.active { display: block; }
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+.panel h2 { font-size: 19px; font-weight: 500; margin-top: 0; }
+button.action {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 19px;
+  cursor: pointer;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 17px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+label { font-size: 13px; color: var(--muted); }
+.placeholder {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--muted);
+  line-height: 1.6;
+}
+footer { color: var(--muted); font-size: 12px; padding: 25px 0; }
+@media(max-width:750px) {
+  .layout { display: block; }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  nav button { min-width: max-content; margin: 0 4px; }
+  main { padding: 22px 15px; }
+  .cards { grid-template-columns: 1fr; }
+  header { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Моя лёгкость</div>
+  <small>Моё пространство заботы о себе</small>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" onclick="show('home',this)">⌂ Главная</button>
+  <button onclick="show('profile',this)">♡ Мой профиль</button>
+  <button onclick="show('menu',this)">☘ Мой рацион</button>
+  <button onclick="show('recipes',this)">▤ Рецепты</button>
+  <button onclick="show('shopping',this)">🛒 Покупки</button>
+  <button onclick="show('prices',this)">₽ Цены магазинов</button>
+  <button onclick="show('progress',this)">↗ Мой прогресс</button>
+</nav>
+
+<main>
+<section id="home" class="section active">
+  <h1>Добро пожаловать!</h1>
+  <p class="subtitle">Твоя забота о себе начинается с маленьких шагов.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Текущий вес</div>
+      <div class="card-value" id="homeWeight">—</div>
+      <div class="card-note">кг</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Целевой вес</div>
+      <div class="card-value" id="homeTarget">—</div>
+      <div class="card-note">кг</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Твоя цель</div>
+      <div class="card-value" style="font-size:20px">Забота о себе</div>
+      <div class="card-note">Без спешки и крайностей</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Твоё пространство</h2>
+    <p>Здесь будут появляться твои персональные рационы, рецепты, покупки и статистика.</p>
+    <button class="action" onclick="show('profile',document.querySelectorAll('nav button')[1])">Заполнить профиль</button>
+  </div>
+  <div class="panel">
+    <h2>План на ближайшее время</h2>
+    <div class="placeholder">После заполнения профиля здесь появится твой персональный план питания.</div>
+  </div>
+</section>
+
+<section id="profile" class="section">
+  <h1>Мой профиль</h1>
+  <p class="subtitle">Основная информация для расчёта питания.</p>
+  <div class="panel">
+    <form id="profileForm">
+      <label>Возраст</label>
+      <input id="age" type="number" min="18" placeholder="Возраст">
+      <label>Рост (см)</label>
+      <input id="height" type="number" placeholder="Рост">
+      <label>Текущий вес (кг)</label>
+      <input id="weight" type="number" step="0.1" placeholder="Вес">
+      <label>Желаемый вес (кг)</label>
+      <input id="target" type="number" step="0.1" placeholder="Цель">
+      <label>Активность</label>
+      <select id="activity">
+        <option value="low">Низкая</option>
+        <option value="moderate">Умеренная</option>
+        <option value="high">Высокая</option>
+      </select>
+      <label>Пищевые предпочтения и ограничения</label>
+      <textarea id="preferences" rows="4" placeholder="Что любишь, что не ешь, аллергии..."></textarea>
+      <button class="action" type="submit">Сохранить профиль</button>
+    </form>
+    <p id="profileMessage"></p>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <h1>Мой рацион</h1>
+  <p class="subtitle">Персональное питание на каждый день.</p>
+  <div class="panel">
+    <h2>Недельное меню</h2>
+    <div class="placeholder">Здесь появится генератор меню на 7 дней с граммовками, калориями, БЖУ и рецептами.</div>
+  </div>
+</section>
+
+<section id="recipes" class="section">
+  <h1>Мои рецепты</h1>
+  <p class="subtitle">Коллекция блюд и идей для питания.</p>
+  <div class="panel">
+    <div class="placeholder">Здесь будет библиотека рецептов, ингредиенты, время приготовления и пищевая ценность.</div>
+  </div>
+</section>
+
+<section id="shopping" class="section">
+  <h1>Список покупок</h1>
+  <p class="subtitle">Всё необходимое для твоего меню.</p>
+  <div class="panel">
+    <div class="placeholder">Список будет формироваться автоматически из выбранного недельного меню.</div>
+  </div>
+</section>
+
+<section id="prices" class="section">
+  <h1>Анализ цен</h1>
+  <p class="subtitle">Сравнение стоимости продуктов в магазинах.</p>
+  <div class="panel">
+    <h2>Мой основной магазин</h2>
+    <select id="mainStore">
+      <option>Пятёрочка</option>
+      <option>Перекрёсток</option>
+      <option>Лента</option>
+      <option>Магнит</option>
+      <option>ВкусВилл</option>
+      <option>Ашан</option>
+      <option>Окей</option>
+      <option>Самокат</option>
+      <option>Дикси</option>
+    </select>
+    <button class="action" onclick="saveStore()">Сохранить магазин</button>
+    <p id="storeMessage"></p>
+  </div>
+  <div class="panel">
+    <h2>Сравнение стоимости</h2>
+    <div class="placeholder">Здесь будет поиск товаров на сайтах магазинов, актуальные цены, ссылки и выгодные аналоги. Автоматический сбор цен подключим отдельно.</div>
+  </div>
+</section>
+
+<section id="progress" class="section">
+  <h1>Мой прогресс</h1>
+  <p class="subtitle">Отмечай изменения и замечай свои достижения.</p>
+  <div class="panel">
+    <label>Вес сегодня (кг)</label>
+    <input id="logWeight" type="number" step="0.1" placeholder="Например, 80.5">
+    <button class="action" onclick="saveWeight()">Записать вес</button>
+    <div id="weightHistory"></div>
+  </div>
+</section>
+
+<footer>Моя лёгкость · Твоё пространство заботы о себе</footer>
+</main>
+</div>
+
+<script>
+function show(id,button) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+}
+
+const fields=['age','height','weight','target','activity','preferences'];
+function loadProfile() {
+  const data=JSON.parse(localStorage.getItem('profile')||'{}');
+  fields.forEach(id=>{if(data[id]!==undefined) document.getElementById(id).value=data[id];});
+  document.getElementById('homeWeight').textContent=data.weight||'—';
+  document.getElementById('homeTarget').textContent=data.target||'—';
+}
+document.getElementById('profileForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data={};
+  fields.forEach(id=>data[id]=document.getElementById(id).value);
+  localStorage.setItem('profile',JSON.stringify(data));
+  loadProfile();
+  document.getElementById('profileMessage').textContent='Профиль сохранён на этом устройстве.';
+});
+function saveStore() {
+  localStorage.setItem('mainStore',document.getElementById('mainStore').value);
+  document.getElementById('storeMessage').textContent='Основной магазин сохранён.';
+}
+function saveWeight() {
+  const value=Number(document.getElementById('logWeight').value);
+  if(!value||value<20||value>400) return alert('Проверь введённый вес.');
+  const history=JSON.parse(localStorage.getItem('weightHistory')||'[]');
+  history.push({date:new Date().toLocaleDateString('ru-RU'),weight:value});
+  localStorage.setItem('weightHistory',JSON.stringify(history));
+  document.getElementById('logWeight').value='';
+  renderHistory();
+}
+function renderHistory() {
+  const history=JSON.parse(localStorage.getItem('weightHistory')||'[]');
+  document.getElementById('weightHistory').innerHTML=history.slice().reverse().map(x=>'<p>'+x.date+' — '+x.weight+' кг</p>').join('');
+}
+loadProfile();
+document.getElementById('mainStore').value=localStorage.getItem('mainStore')||'Пятёрочка';
+renderHistory();
+</script>
+</body>
+</html>
